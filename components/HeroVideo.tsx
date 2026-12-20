@@ -8,11 +8,42 @@ export default function HeroVideo() {
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    // iOS only autoplays a video that is muted as an attribute; React sets just the property.
+    const mobile = window.matchMedia("(max-width: 760px)").matches;
+    const v = mobile ? m.current : d.current;
+    const other = mobile ? d.current : m.current;
+    other?.removeAttribute("autoplay");
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      d.current?.pause();
-      m.current?.pause();
+      v.pause();
       setPaused(true);
+      return;
     }
+    const src = mobile ? "/videos/hero-mobile.mp4" : "/videos/hero-desktop.mp4";
+    if (!v.currentSrc) {
+      v.src = src;
+      v.load();
+    }
+    const tryPlay = () => v.play().catch(() => {});
+    tryPlay();
+    v.addEventListener("loadeddata", tryPlay, { once: true });
+    // Low power mode blocks autoplay until the first touch or scroll.
+    const kick = () => {
+      if (v.paused) tryPlay();
+    };
+    const opts = { once: true, passive: true } as const;
+    window.addEventListener("touchstart", kick, opts);
+    window.addEventListener("scroll", kick, opts);
+    document.addEventListener("visibilitychange", kick);
+    return () => {
+      window.removeEventListener("touchstart", kick);
+      window.removeEventListener("scroll", kick);
+      document.removeEventListener("visibilitychange", kick);
+    };
   }, []);
 
   const toggle = () => {
