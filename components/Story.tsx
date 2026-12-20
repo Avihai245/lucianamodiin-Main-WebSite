@@ -91,7 +91,7 @@ export default function Story({ steps }: { steps: Step[] }) {
                 aria-hidden={isStatic ? undefined : i > 0}
               >
                 <span className="story-num">{s.num}</span>
-                <h3>{s.title}</h3>
+                <h2>{s.title}</h2>
                 <p>{s.text}</p>
               </div>
             ))}

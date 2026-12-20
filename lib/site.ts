@@ -1,7 +1,7 @@
 export const SITE = {
   name: "לוצ'נה מודיעין",
   tagline: "מסעדה איטלקית כשרה בלב מודיעין",
-  url: "https://www.lucianamodiin.co.il",
+  url: "https://site.lucianamodiin.co.il",
   phone: "08-690-1111",
   phoneHref: "tel:086901111",
   whatsapp: "052-4933979",

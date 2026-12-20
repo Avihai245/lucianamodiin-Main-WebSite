@@ -599,7 +599,7 @@ section {
   margin: 26px auto 0;
 }
 .manifesto .w {
-  opacity: 0.16;
+  opacity: 0.45;
   transition: opacity 0.2s;
 }
 .manifesto .sig {
@@ -672,6 +672,7 @@ section {
   color: var(--brass-2);
   letter-spacing: 0.2em;
 }
+.story-step h2,
 .story-step h3 {
   font-size: clamp(34px, 4vw, 60px);
 }
@@ -1419,6 +1420,7 @@ section {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 40px;
 }
+.ftr h2,
 .ftr h4 {
   font-family: var(--body);
   font-size: 13px;
@@ -2080,6 +2082,7 @@ html.a11y-still .rv,
 .pz-step:first-child {
   opacity: 1;
 }
+.pz-step h2,
 .pz-step h3 {
   font-size: clamp(34px, 4vw, 58px);
 }
@@ -2126,6 +2129,7 @@ html.a11y-still .rv,
     justify-content: flex-start;
     gap: 10px;
   }
+  .pz-step h2,
   .pz-step h3 {
     font-size: 32px;
   }

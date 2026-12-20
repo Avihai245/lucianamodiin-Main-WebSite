@@ -55,7 +55,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <h4>ניווט</h4>
+            <h2>ניווט</h2>
             <ul>
               {NAV.map((n) => (
                 <li key={n.href}>
@@ -65,7 +65,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>שעות פתיחה</h4>
+            <h2>שעות פתיחה</h2>
             <ul>
               {HOURS.map((h) => (
                 <li key={h.day}>
@@ -80,7 +80,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>יצירת קשר</h4>
+            <h2>יצירת קשר</h2>
             <ul>
               <li>
                 <a href={SITE.mapsUrl} target="_blank" rel="noopener">

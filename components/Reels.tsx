@@ -50,7 +50,7 @@ export default function Reels({
               loop
               playsInline
               autoPlay={autoFirst && n === 0}
-              preload="metadata"
+              preload={(autoFirst && n === 0) || !v.poster ? "metadata" : "none"}
             />
             <span className="play">
               <IconPlay />
